@@ -1,0 +1,69 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: viewr-backend
+    restart: unless-stopped
+    environment:
+      POSTGRES_URL: postgresql://viewr:viewr@postgres:5432/viewr
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: videos
+      EMBEDDING_MODEL: all-MiniLM-L6-v2
+      # Piped backend the rec engine fetches from. Prefers the `piped_url` row in
+      # app_config (shared with the frontend); the env var below is only an
+      # optional override, and defaults to the bundled piped-backend service.
+      # PIPED_API_URL: http://piped-backend:8080
+      # --- Recommendation re-ranking (Phase 1) ---
+      # Master switch; off = plain nearest-neighbour interleave (original
+      # behaviour). On = freshness + diversity re-ranking (the dormant brain).
+      RANKING_ENABLED: "true"
+      # RANKING_OVERFETCH: "3.0"   # candidates pulled per interest = limit * this
+      # RANK_W_SIM: "1.0"          # weight on similarity
+      # RANK_W_FRESH: "0.2"        # weight on freshness
+      # FRESH_HALFLIFE_DAYS: "30"  # age at which freshness scores ~0.5
+      # MAX_PER_CHANNEL: "2"       # per-response cap per channel
+      # MAX_PER_CLUSTER: "6"       # per-response cap per interest cluster
+      # --- Time-of-day context (Phase 2) ---
+      # Bias the taste seed toward the current part of the day/week.
+      TIME_CONTEXT_ENABLED: "true"
+      # TIME_CONTEXT_TZ: "Europe/London"  # optional; defaults to server local
+      # --- Cross-session impression dedup (Phase 3; needs RANKING_ENABLED) ---
+      IMPRESSION_DEDUP_ENABLED: "true"
+      # IMPRESSION_DECAY_PER_HOUR: "0.05"    # fade rate (~14h half-life)
+      # IMPRESSION_PENALTY_STRENGTH: "3.0"   # demotion strength for repeats
+      # IMPRESSION_TTL_DAYS: "30"            # prune impressions older than this
+      # --- Negative feedback (Phase 4) ---
+      # UI records signals regardless; this gates whether they shape the feed.
+      FEEDBACK_ENABLED: "true"
+      # FEEDBACK_CHANNEL_MUTE_THRESHOLD: "2" # "not interested" hits to auto-mute
+      # FEEDBACK_CHANNEL_MUTE_DAYS: "30"     # rolling window for the count
+      # --- Tag system / chip bar (Phase 5) ---
+      # Master switch: enables background tag enrichment, the /chips endpoint,
+      # the `tag` hard-filter on /recommendations, and the soft tag boost.
+      TAGS_ENABLED: "true"
+      # TAG_BOOST: "0.25"          # soft-boost weight for history-tag overlap
+      # Enrichment cadence: a sweep every 5 min clears the backlog within the
+      # first hour or so, then idles on a cheap Qdrant scan (only new ingests keep
+      # it busy). The old 45s cadence was the main driver of Piped load — 50 calls
+      # every 45s, forever — for no benefit once the corpus is tagged.
+      TAG_ENRICH_BATCH: "50"      # untagged candidates resolved per sweep
+      TAG_ENRICH_INTERVAL: "300"  # seconds between enrichment sweeps
+      # MAX_TAGS_PER_VIDEO: "5"    # cap on tags stored/shown per video
+      # CHIP_PERSONAL_COUNT: "8"   # personalised chips before global baseline
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    networks:
+      homelab:
+        aliases:
+          - backend
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').getcode()==200 else 1)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+networks:
+  homelab:
+    external: true

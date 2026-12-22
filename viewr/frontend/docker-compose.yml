@@ -1,0 +1,32 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: viewr-frontend
+    restart: unless-stopped
+    environment:
+      # The Piped instance is configured at first run via the setup screen and
+      # stored in the database, so Viewr can target a separately-run,
+      # separately-updated instance. Optionally seed it here to skip setup
+      # (e.g. when bundling your own Piped): PIPED_API_URL: http://piped-backend:8080
+      BACKEND_URL: http://backend:8000
+      NEXT_PUBLIC_APP_NAME: Viewr
+      POSTGRES_URL: postgresql://viewr:viewr@postgres:5432/viewr
+    ports:
+      - "3001:3000"
+    networks:
+      homelab:
+        aliases:
+          - frontend
+    healthcheck:
+      # The Next.js standalone runner image ships Node but no curl/wget, so probe
+      # with Node's built-in fetch (exit 0 on a 2xx from /api/health).
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+networks:
+  homelab:
+    external: true

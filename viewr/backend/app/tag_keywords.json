@@ -1,0 +1,40 @@
+{
+  "_comment": "Canonical chip vocabulary. Creator keywords from Piped are noisy and unbounded; we map them onto this fixed set so chips stay consistent and predictable. Each key is a canonical tag shown in the UI; the list is the synonyms/phrases (matched as whole words, case-insensitive) that resolve to it. Keywords that resolve to nothing are dropped. `genres` maps Piped's single `category` field onto the same vocabulary.",
+  "tags": {
+    "gaming": ["gaming", "gameplay", "gamer", "video game", "video games", "lets play", "let's play", "playthrough", "walkthrough", "speedrun", "esports", "twitch", "fps", "rpg", "minecraft", "fortnite", "roblox", "playstation", "xbox", "nintendo", "steam"],
+    "music": ["music", "song", "songs", "album", "music video", "concert", "lyrics", "lyric", "remix", "cover song", "soundtrack", "singer", "rapper", "hip hop", "rap", "pop music", "rock music", "edm", "dj", "playlist"],
+    "tech": ["tech", "technology", "gadget", "gadgets", "smartphone", "iphone", "android", "laptop", "pc build", "hardware", "software", "review", "unboxing", "ai", "artificial intelligence", "machine learning", "coding", "programming", "developer", "computer"],
+    "education": ["education", "educational", "tutorial", "how to", "explainer", "explained", "course", "lesson", "lecture", "study", "learning", "documentary", "science", "physics", "chemistry", "biology", "math", "mathematics", "history"],
+    "news": ["news", "breaking news", "politics", "political", "election", "world news", "headlines", "report", "press", "current events"],
+    "sports": ["sports", "sport", "football", "soccer", "basketball", "nba", "nfl", "baseball", "tennis", "cricket", "ufc", "mma", "boxing", "highlights", "workout", "fitness", "gym"],
+    "comedy": ["comedy", "funny", "humor", "humour", "skit", "skits", "parody", "stand up", "standup", "meme", "memes", "prank", "pranks"],
+    "film": ["film", "movie", "movies", "trailer", "cinema", "short film", "animation", "animated", "anime", "cartoon", "series", "tv show", "review"],
+    "vlog": ["vlog", "vlogs", "vlogger", "daily vlog", "day in the life", "lifestyle", "blog"],
+    "food": ["food", "cooking", "recipe", "recipes", "baking", "chef", "restaurant", "mukbang", "kitchen", "meal", "foodie"],
+    "travel": ["travel", "travelling", "traveling", "trip", "tour", "adventure", "destination", "backpacking", "vacation", "holiday"],
+    "fashion": ["fashion", "style", "outfit", "haul", "makeup", "beauty", "skincare", "cosmetics", "grooming", "ootd"],
+    "diy": ["diy", "craft", "crafts", "handmade", "build", "woodworking", "home improvement", "repair", "restoration", "maker"],
+    "business": ["business", "entrepreneur", "startup", "marketing", "investing", "stocks", "finance", "money", "crypto", "cryptocurrency", "real estate", "side hustle"],
+    "auto": ["car", "cars", "automotive", "auto", "motorcycle", "supercar", "racing", "f1", "formula 1", "truck", "ev", "tesla"],
+    "science": ["science", "space", "astronomy", "nasa", "physics", "engineering", "experiment", "research", "nature", "wildlife"],
+    "art": ["art", "drawing", "painting", "digital art", "illustration", "sketch", "design", "photography", "animation"],
+    "kids": ["kids", "children", "nursery rhymes", "toys", "family friendly", "cartoon", "preschool"]
+  },
+  "genres": {
+    "Music": "music",
+    "Gaming": "gaming",
+    "Science & Technology": "tech",
+    "Education": "education",
+    "News & Politics": "news",
+    "Sports": "sports",
+    "Comedy": "comedy",
+    "Film & Animation": "film",
+    "People & Blogs": "vlog",
+    "Howto & Style": "diy",
+    "Entertainment": "film",
+    "Travel & Events": "travel",
+    "Autos & Vehicles": "auto",
+    "Pets & Animals": "science",
+    "Nonprofits & Activism": "news"
+  }
+}

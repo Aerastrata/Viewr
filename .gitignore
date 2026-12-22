@@ -1,0 +1,81 @@
+# ---- Dependencies / build artifacts ----
+node_modules/
+.next/
+out/
+dist/
+build/
+*/build/
+.gradle/
+*.class
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Docker data volumes / runtime data ----
+viewr/piped/
+**/piped/data/
+**/postgres/data/
+**/qdrant/data/
+**/redis/data/
+**/*-data/
+
+# ---- Redundant full project copy ----
+viewr-backup/
+
+# ---- Local archives / backups (not for version control) ----
+Achive/
+backups/
+
+# ---- Secrets & env ----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials*.json
+
+# ---- Database dumps (contain user emails / password hashes) ----
+*.sql
+*_pg_backup.*
+viewr_pg_backup.err
+
+# ---- Logs / temp ----
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---- Android ----
+viewr-android/local.properties
+viewr-android/.idea/
+viewr-android/captures/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# ---- Downloaded media ----
+**/downloads/
+*.mp4
+*.mkv
+*.webm
+*.m4a
+*.mp3
+*.part
+*.ytdl
+
+# ---- Flutter web build served by the frontend (build output, see README) ----
+viewr/frontend/public/app/
+
+# ---- yt-dlp cookies (never commit) ----
+cookies/
+cookies.txt

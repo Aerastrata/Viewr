@@ -1,0 +1,52 @@
+# Stream services Viewr needs for playback:
+#   viewr-ytdlp  — Viewr's yt-dlp service (../ytdlp), the primary video/playlist
+#                  source. Keeps yt-dlp current on its own (see ../ytdlp/update.py).
+#   bgutil-pot   — optional PO-token provider server used by the yt-dlp plugin.
+#   piped-proxy  — stream proxy; the frontend's /api/videoplayback forwards
+#                  stream byte ranges through it.
+# A Piped API instance is optional and run separately; point Viewr at it from the
+# setup screen.
+services:
+  viewr-ytdlp:
+    build:
+      context: ../ytdlp
+    image: viewr-ytdlp:latest
+    container_name: viewr-ytdlp
+    restart: unless-stopped
+    environment:
+      YTDLP_CHANNEL: nightly        # or: stable
+      YTDLP_UPDATE_HOURS: "12"
+    # Optional: a Netscape-format cookies.txt in ../ytdlp/cookies/ is passed to
+    # yt-dlp. Read-write because yt-dlp updates it in place. Git-ignored.
+    volumes:
+      - ../ytdlp/cookies:/app/cookies
+    networks:
+      homelab:
+        aliases:
+          - viewr-ytdlp
+          - ytdlp
+
+  bgutil-pot:
+    image: brainicism/bgutil-ytdlp-pot-provider:latest
+    container_name: viewr-bgutil-pot
+    restart: unless-stopped
+    networks:
+      homelab:
+        aliases:
+          - viewr-bgutil-pot
+          - bgutil-pot
+
+  piped-proxy:
+    image: 1337kavin/piped-proxy:latest
+    container_name: viewr-piped-proxy
+    restart: unless-stopped
+    environment:
+      UDS: "0"
+    networks:
+      homelab:
+        aliases:
+          - piped-proxy
+
+networks:
+  homelab:
+    external: true

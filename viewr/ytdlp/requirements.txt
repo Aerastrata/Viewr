@@ -1,0 +1,9 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+# yt-dlp + the optional PO-token plugin are installed here only as a baked-in
+# fallback. update.py (run by entrypoint.sh at start and every 12h) upgrades
+# yt-dlp to the latest nightly and pins the plugin to the bgutil server's exact
+# version, so a container restart is all it takes to pick up an extractor fix.
+# [default] includes yt-dlp-ejs, the JS challenge solver deno executes.
+yt-dlp[default]>=2026.12.12
+bgutil-ytdlp-pot-provider>=2

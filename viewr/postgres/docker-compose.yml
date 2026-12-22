@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: viewr-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: viewr
+      POSTGRES_PASSWORD: viewr
+      POSTGRES_DB: viewr
+    volumes:
+      - viewr_postgres_data:/var/lib/postgresql/data
+    networks:
+      homelab:
+        aliases:
+          - postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U viewr -d viewr"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  viewr_postgres_data:
+
+networks:
+  homelab:
+    external: true

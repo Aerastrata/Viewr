@@ -1,0 +1,25 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: viewr-qdrant
+    restart: unless-stopped
+    volumes:
+      - viewr_qdrant_data:/qdrant/storage
+    networks:
+      homelab:
+        aliases:
+          - qdrant
+    healthcheck:
+      # The qdrant image has no curl/wget, but its Debian bash supports /dev/tcp,
+      # so probe /healthz over a raw socket and check for a 200.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/6333; printf 'GET /healthz HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3; grep -q '200 OK' <&3"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  viewr_qdrant_data:
+
+networks:
+  homelab:
+    external: true

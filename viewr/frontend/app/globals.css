@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ────────────────────────────────────────────────────────── */
+
+:root {
+  /* Dark mode is the default */
+  --yt-bg:        #0f0f0f;
+  --yt-bg-card:   #181818;
+  --yt-bg-hover:  #272727;
+  --yt-bg-input:  #121212;
+  --yt-text:      #f1f1f1;
+  --yt-text-muted:#aaaaaa;
+  --yt-border:    #3f3f3f;
+}
+
+:root.light {
+  --yt-bg:        #ffffff;
+  --yt-bg-card:   #f2f2f2;
+  --yt-bg-hover:  #e5e5e5;
+  --yt-bg-input:  #f8f8f8;
+  --yt-text:      #0f0f0f;
+  --yt-text-muted:#606060;
+  --yt-border:    #e0e0e0;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+
+html {
+  background-color: var(--yt-bg);
+  color: var(--yt-text);
+  font-family: 'Roboto', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--yt-bg);
+  min-height: 100dvh;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar            { width: 8px; }
+::-webkit-scrollbar-track      { background: transparent; }
+::-webkit-scrollbar-thumb      { background: var(--yt-border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover{ background: var(--yt-text-muted); }
+
+/* Hide the scrollbar on horizontal rails (e.g. the home-feed chip bar) while
+   keeping them scrollable. */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Video.js: hide native chrome (custom controls replace it) ── */
+
+.video-js .vjs-control-bar,
+.video-js .vjs-big-play-button,
+.video-js .vjs-loading-spinner,
+.video-js .vjs-text-track-display {
+  display: none !important;
+}
+
+/* ── Custom player volume slider thumb ────────────────────────────────────── */
+
+input.yt-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+input.yt-volume::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+/* ── TV focus ring ────────────────────────────────────────────────────────── */
+
+.tv-focus:focus {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
