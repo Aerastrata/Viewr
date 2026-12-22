@@ -17,6 +17,10 @@
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000000">
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/01-channel.jpg" alt="Viewr channel page" width="100%">
+</p>
+
 > **Viewr is an independent, non-commercial hobby project.** It is not affiliated
 > with, endorsed by, or sponsored by Google LLC or any video platform. All product
 > names and trademarks belong to their owners and are used only to describe
@@ -33,6 +37,17 @@ Viewr is the front end and the brain. It reads public video metadata and streams
 through open-source extractors you run yourself: [yt-dlp](https://github.com/yt-dlp/yt-dlp)
 and a [Piped](https://github.com/TeamPiped/Piped) API instance. A per-operation
 router picks the best source for each request and falls back to the other.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Subscriptions](docs/screenshots/02-subscriptions.jpg) | ![Search](docs/screenshots/03-search.jpg) |
+| **Subscriptions** — the latest from every creator you follow, in one feed | **Search** — fast results with durations, views and dates |
+| ![Channel](docs/screenshots/01-channel.jpg) | ![SponsorBlock](docs/screenshots/04-sponsorblock.jpg) |
+| **Channels** — banner, about, shelves and per-creator notifications | **SponsorBlock** — choose what to skip, per category |
+
+<sub>Screenshots show Blender Studio open movies (CC BY) and NASA Goddard videos (public domain), captured from a throwaway demo profile.</sub>
 
 ## What it does
 
